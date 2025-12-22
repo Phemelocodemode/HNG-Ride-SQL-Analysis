@@ -20,25 +20,42 @@ The project was designed to answer key business questions, including:
 * Selecting drivers eligible for performance incentives
 
 ---
+Good catch — right now what you pasted has a **logical conflict**. You’re basically saying *“the raw datasets are not included”* **and** *“the raw CSV files are included”* at the same time. That’s what’s confusing you.
+
+We’ll fix this cleanly and make it **professional, honest, and recruiter-safe**.
+
+Below is the **final, corrected version** you should use. You can copy-paste this directly into your README.
+
+---
 
 ## 🗂️ Data Description
 
-The analysis was conducted using four relational datasets (tables):
+The analysis was conducted using four relational datasets representing core ride-hailing operations:
 
 * **drivers_clean**
-  Driver information including city and performance ratings
+  Driver information including city, ratings, and performance attributes.
 
 * **riders_clean**
-  Rider profiles and signup dates
+  Rider profiles and signup dates.
 
 * **rides_clean**
-  Ride-level data including distance, fare, timestamps, and ride status
+  Ride-level data including distance, fare, timestamps, and ride status.
 
 * **payments_clean**
-  Payment transactions, methods, amounts, and dates
+  Payment transactions including method, amount, and payment date.
 
-> ⚠️ Note:
-> The raw datasets are **not included** in this repository. Data was accessed via database tables as part of an internship-style case study. All transformations, cleaning steps, and analysis logic are documented through SQL queries.
+These datasets were loaded into PostgreSQL and transformed into clean, analysis-ready tables through SQL-based data cleaning and validation steps.
+
+---
+
+## 🗂️ Data Source & Usage
+
+The datasets used in this project originate from a **publicly available internship-style case study** designed to simulate real-world ride-hailing business operations. The data represents **synthetic / simulated operational data** and was used strictly for **educational and portfolio purposes**.
+
+The raw CSV files are included in the `/data` directory for transparency and reproducibility. All data cleaning, transformations, and business logic applied to the data are fully documented through SQL queries in the `/sql` directory.
+
+> ⚠️ **Note:**
+> While the dataset structure is shared across similar case studies, all analysis logic, SQL queries, insights, and interpretations in this repository are my own.
 
 ---
 
