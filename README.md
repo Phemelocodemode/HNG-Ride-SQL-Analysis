@@ -65,6 +65,7 @@ Data preparation was a critical phase of the analysis and included:
 All data cleaning steps are documented in:
 
 ```
+/sql/00_create_and_clean_tables.sql
 /sql/01_data_cleaning.sql
 ```
 

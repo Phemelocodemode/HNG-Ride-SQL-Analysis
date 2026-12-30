@@ -1,17 +1,17 @@
 -- Check for NULLs in each key table
-SELECT COUNT * AS missing_drivers 
+SELECT COUNT(*) AS missing_drivers 
 FROM drivers 
 WHERE name IS NULL OR city IS NULL;
 
-SELECT COUNT * AS missing_riders 
+SELECT COUNT(*) AS missing_riders 
 FROM riders 
 WHERE name IS NULL OR signup_date IS NULL;
 
-SELECT COUNT * AS missing_rides 
+SELECT COUNT(*) AS missing_rides 
 FROM rides 
 WHERE pickup_city IS NULL OR dropoff_city IS NULL OR distance IS NULL;
 
-SELECT COUNT * AS missing_payments 
+SELECT COUNT(*) AS missing_payments 
 FROM payments 
 WHERE amount IS NULL OR payment_method IS NULL;
 
@@ -22,20 +22,20 @@ WHERE city IS NULL;
 
 
 -- Check for duplicate IDs in each table
-SELECT driver_id, COUNT *
+SELECT driver_id, COUNT(*)
 FROM drivers 
 GROUP BY driver_id 
-HAVING COUNT * > 1;
+HAVING COUNT(*) > 1;
 
-SELECT rider_id, COUNT *
+SELECT rider_id, COUNT(*)
 FROM riders 
 GROUP BY rider_id 
-HAVING COUNT * > 1;
+HAVING COUNT(*) > 1;
 
-SELECT ride_id, COUNT *
+SELECT ride_id, COUNT(*)
 FROM rides 
 GROUP BY ride_id 
-HAVING COUNT * > 1;
+HAVING COUNT(*) > 1;
 
 -- Remove duplicates 
 DELETE FROM drivers a
@@ -98,13 +98,13 @@ FROM rides;
 
 
 -- Record counts across all tables
-SELECT COUNT * AS total_drivers FROM drivers;
-SELECT COUNT * AS total_riders FROM riders;
-SELECT COUNT * AS total_rides FROM rides;
-SELECT COUNT * AS total_payments FROM payments;
+SELECT COUNT(*) AS total_drivers FROM drivers;
+SELECT COUNT(*) AS total_riders FROM riders;
+SELECT COUNT(*) AS total_rides FROM rides;
+SELECT COUNT(*) AS total_payments FROM payments;
 
 -- Verify that all rides have corresponding payment records
-SELECT COUNT * AS unmatched_rides
+SELECT COUNT(*) AS unmatched_rides
 FROM rides r
 LEFT JOIN payments p ON r.ride_id = p.ride_id
 WHERE p.ride_id IS NULL;
